@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: python -m ruff check pheme tests
+      - name: Test
+        run: python -m pytest
+        env:
+          PHEME_FORBID_NETWORK: "1"
+      - name: Replay the examples offline
+        env:
+          PHEME_FORBID_NETWORK: "1"
+        run: |
+          set +e
+          pheme check examples --fixture examples/registry.json --no-write > /tmp/pheme-examples.txt
+          code=$?
+          cat /tmp/pheme-examples.txt
+          test "$code" -eq 2
+          grep -q PHEME-SLOP-001 /tmp/pheme-examples.txt
+          grep -q PHEME-TYPO-001 /tmp/pheme-examples.txt
+          grep -q PHEME-MISSING-001 /tmp/pheme-examples.txt
+          grep -q "no packages are installed" /tmp/pheme-examples.txt

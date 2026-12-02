@@ -1,0 +1,8 @@
+- id: pheme-check
+  name: pheme check
+  description: Check dependency names for typosquats and documented AI hallucinations. Calls public PyPI and npm APIs.
+  entry: pheme check --no-write --fail-on high
+  language: python
+  files: '(^|/)(requirements.*\.txt|pyproject\.toml|package\.json|package-lock\.json)$'
+  pass_filenames: true
+  minimum_pre_commit_version: "3.2.0"

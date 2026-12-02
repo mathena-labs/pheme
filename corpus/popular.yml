@@ -1,0 +1,75 @@
+version: 1
+description: >
+  Curated AI and ML libraries used as typo anchors. Names shorter than 5
+  characters are trusted (so a real dependency is not flagged for age or
+  downloads) but are not typo anchors. This is not a blocklist.
+packages:
+  - {name: langchain, ecosystem: pypi}
+  - {name: langchain-core, ecosystem: pypi}
+  - {name: langchain-community, ecosystem: pypi}
+  - {name: langchain-openai, ecosystem: pypi}
+  - {name: langgraph, ecosystem: pypi}
+  - {name: langsmith, ecosystem: pypi}
+  - {name: openai, ecosystem: pypi}
+  - {name: anthropic, ecosystem: pypi}
+  - {name: tiktoken, ecosystem: pypi}
+  - {name: transformers, ecosystem: pypi}
+  - {name: tokenizers, ecosystem: pypi}
+  - {name: huggingface-hub, ecosystem: pypi}
+  - {name: datasets, ecosystem: pypi}
+  - {name: accelerate, ecosystem: pypi}
+  - {name: diffusers, ecosystem: pypi}
+  - {name: peft, ecosystem: pypi}
+  - {name: trl, ecosystem: pypi}
+  - {name: safetensors, ecosystem: pypi}
+  - {name: torch, ecosystem: pypi}
+  - {name: torchvision, ecosystem: pypi}
+  - {name: torchaudio, ecosystem: pypi}
+  - {name: tensorflow, ecosystem: pypi}
+  - {name: keras, ecosystem: pypi}
+  - {name: numpy, ecosystem: pypi}
+  - {name: pandas, ecosystem: pypi}
+  - {name: scikit-learn, ecosystem: pypi}
+  - {name: scipy, ecosystem: pypi}
+  - {name: pydantic, ecosystem: pypi}
+  - {name: pydantic-ai, ecosystem: pypi}
+  - {name: chromadb, ecosystem: pypi}
+  - {name: qdrant-client, ecosystem: pypi}
+  - {name: weaviate-client, ecosystem: pypi}
+  - {name: pymilvus, ecosystem: pypi}
+  - {name: llama-index, ecosystem: pypi}
+  - {name: llama-index-core, ecosystem: pypi}
+  - {name: sentence-transformers, ecosystem: pypi}
+  - {name: gradio, ecosystem: pypi}
+  - {name: streamlit, ecosystem: pypi}
+  - {name: litellm, ecosystem: pypi}
+  - {name: instructor, ecosystem: pypi}
+  - {name: ollama, ecosystem: pypi}
+  - {name: vllm, ecosystem: pypi}
+  - {name: bitsandbytes, ecosystem: pypi}
+  - {name: llama-cpp-python, ecosystem: pypi}
+  - {name: fastembed, ecosystem: pypi}
+  - {name: crewai, ecosystem: pypi}
+  - {name: google-genai, ecosystem: pypi}
+  - {name: mistralai, ecosystem: pypi}
+  - {name: groq, ecosystem: pypi}
+  - {name: cohere, ecosystem: pypi}
+  - {name: openai, ecosystem: npm}
+  - {name: "@anthropic-ai/sdk", ecosystem: npm}
+  - {name: langchain, ecosystem: npm}
+  - {name: "@langchain/core", ecosystem: npm}
+  - {name: "@langchain/openai", ecosystem: npm}
+  - {name: "@langchain/langgraph", ecosystem: npm}
+  - {name: llamaindex, ecosystem: npm}
+  - {name: "@xenova/transformers", ecosystem: npm}
+  - {name: "@huggingface/transformers", ecosystem: npm}
+  - {name: chromadb, ecosystem: npm}
+  - {name: ollama, ecosystem: npm}
+  - {name: "@modelcontextprotocol/sdk", ecosystem: npm}
+  - {name: gpt-tokenizer, ecosystem: npm}
+  - {name: cohere, ecosystem: npm}
+  - {name: "@google/generative-ai", ecosystem: npm}
+  - {name: groq-sdk, ecosystem: npm}
+  - {name: together-ai, ecosystem: npm}
+  - {name: replicate, ecosystem: npm}
+  - {name: ai, ecosystem: npm}

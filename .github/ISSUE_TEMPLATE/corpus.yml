@@ -1,0 +1,47 @@
+name: Corpus name
+description: Propose a hallucinated package name for the public corpus.
+title: "corpus: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Corpus entries need a public source. A name that merely looks odd is not enough. Do not include a claim that the current publisher is malicious. Read `docs/checks.md`.
+  - type: input
+    id: name
+    attributes:
+      label: Package name
+      placeholder: huggingface-cli
+    validations:
+      required: true
+  - type: dropdown
+    id: ecosystem
+    attributes:
+      label: Registry
+      options:
+        - pypi
+        - npm
+    validations:
+      required: true
+  - type: input
+    id: intended
+    attributes:
+      label: Project the sources say was usually meant
+      placeholder: huggingface_hub
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source URL
+      description: A paper, advisory, or write-up that records this name as a model hallucination.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Note a reader should see
+      description: One or two sentences. Say what was documented. Do not accuse a maintainer.
+    validations:
+      required: true

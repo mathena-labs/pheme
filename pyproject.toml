@@ -1,0 +1,69 @@
+[project]
+name = "pheme"
+version = "0.1.0"
+description = "Hear a dangerous package name before you install it."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "Mathena Labs" }]
+keywords = ["security", "supply-chain", "pypi", "npm", "typosquat", "slopsquat"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "httpx>=0.27",
+    "packaging>=24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/mathena-labs/pheme"
+Repository = "https://github.com/mathena-labs/pheme"
+Issues = "https://github.com/mathena-labs/pheme/issues"
+Changelog = "https://github.com/mathena-labs/pheme/blob/main/README.md#roadmap"
+
+[project.scripts]
+pheme = "pheme.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pheme"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"corpus" = "pheme/data"
+
+[tool.hatch.build.targets.sdist]
+include = ["pheme", "corpus", "README.md", "LICENSE", "action.yml", "examples", "docs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["pheme", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]

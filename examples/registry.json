@@ -1,0 +1,59 @@
+{
+  "as_of": "2026-12-02T00:00:00Z",
+  "pypi": {
+    "langchain": {
+      "version": "0.3.14",
+      "summary": "Building applications with LLMs through composability.",
+      "created": "2022-11-01T00:00:00Z",
+      "downloads_last_month": 150000000
+    },
+    "langchaib": {
+      "version": "0.0.1",
+      "summary": "",
+      "created": "2026-11-30T00:00:00Z",
+      "downloads_last_month": 12
+    },
+    "langchian": {
+      "version": "0.0.1",
+      "summary": "",
+      "created": "2026-11-28T00:00:00Z",
+      "downloads_last_month": 9
+    },
+    "huggingface-cli": {
+      "version": "0.0.1",
+      "summary": "",
+      "created": "2024-03-28T00:00:00Z",
+      "downloads_last_month": 32000
+    },
+    "openi": {
+      "version": "0.0.1",
+      "summary": "",
+      "created": "2026-11-20T00:00:00Z",
+      "downloads_last_month": 4
+    }
+  },
+  "npm": {
+    "openai": {
+      "version": "4.70.0",
+      "summary": "",
+      "created": "2020-07-09T00:00:00Z",
+      "downloads_last_month": 250000000
+    },
+    "openi": {
+      "version": "1.0.0",
+      "summary": "",
+      "created": "2026-11-22T00:00:00Z",
+      "downloads_last_month": 3
+    },
+    "react-codeshift": {
+      "version": "0.0.1",
+      "summary": "",
+      "created": "2026-01-14T00:00:00Z",
+      "downloads_last_month": 80
+    }
+  },
+  "feeds": {
+    "pypi": ["langchaib", "unrelated-widget"],
+    "npm": ["react-codeshift"]
+  }
+}
