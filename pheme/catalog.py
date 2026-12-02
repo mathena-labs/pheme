@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, Field, field_validator
@@ -50,6 +51,7 @@ class SlopEntry(BaseModel):
 class PopularPackage(BaseModel):
     name: str
     ecosystem: str
+    tier: Literal["ai", "general", "trusted"] = "ai"
 
 
 def corpus_dir() -> Path:

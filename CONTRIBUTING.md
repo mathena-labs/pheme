@@ -32,7 +32,7 @@ Edit `corpus/slopsquat.yml`. Read [docs/checks.md](docs/checks.md) first.
 - Add a test that the name fires `PHEME-SLOP-001`, including the case where the registry returns 404.
 - Do not put a live token, a customer project, or a private package name in the repo.
 
-A new popular library belongs in `corpus/popular.yml`. Names shorter than five characters are trusted and are not typo anchors. Say so in the pull request if you add one.
+A new popular library belongs in `corpus/popular.yml`. Use `tier: general` for a high-traffic package outside the AI list, and `tier: trusted` for a real neighbor that should not become an anchor. Names shorter than five characters are trusted and are not typo anchors. Say so in the pull request if you add one.
 
 ## Checks and HTTP
 

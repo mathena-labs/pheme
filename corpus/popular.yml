@@ -1,8 +1,13 @@
 version: 1
 description: >
-  Curated AI and ML libraries used as typo anchors. Names shorter than 5
-  characters are trusted (so a real dependency is not flagged for age or
-  downloads) but are not typo anchors. This is not a blocklist.
+  Curated packages used as typo anchors. tier defaults to ai. tier general
+  marks other high-traffic PyPI and npm libraries: a near-miss is medium when
+  that package already has history and downloads, and high or critical when it
+  is missing, new, quiet, or an npm security-holding package. tier trusted
+  marks a real library that is easy to confuse with an anchor. Trusted names
+  are never anchors, and they are not flagged. Names shorter than 5 characters
+  are trusted (so a real dependency is not flagged for age or downloads) but
+  are not typo anchors. This is not a blocklist.
 packages:
   - {name: langchain, ecosystem: pypi}
   - {name: langchain-core, ecosystem: pypi}
@@ -73,3 +78,82 @@ packages:
   - {name: together-ai, ecosystem: npm}
   - {name: replicate, ecosystem: npm}
   - {name: ai, ecosystem: npm}
+  # General high-traffic packages. Classic typosquat targets outside the AI list.
+  # Names shorter than 5 characters are listed so the real package is trusted,
+  # and they are not anchors.
+  - {name: requests, ecosystem: pypi, tier: general}
+  - {name: urllib3, ecosystem: pypi, tier: general}
+  - {name: certifi, ecosystem: pypi, tier: general}
+  - {name: charset-normalizer, ecosystem: pypi, tier: general}
+  - {name: idna, ecosystem: pypi, tier: general}
+  - {name: setuptools, ecosystem: pypi, tier: general}
+  - {name: boto3, ecosystem: pypi, tier: general}
+  - {name: botocore, ecosystem: pypi, tier: general}
+  - {name: colorama, ecosystem: pypi, tier: general}
+  - {name: python-dateutil, ecosystem: pypi, tier: general}
+  - {name: pyyaml, ecosystem: pypi, tier: general}
+  - {name: django, ecosystem: pypi, tier: general}
+  - {name: flask, ecosystem: pypi, tier: general}
+  - {name: fastapi, ecosystem: pypi, tier: general}
+  - {name: uvicorn, ecosystem: pypi, tier: general}
+  - {name: httpx, ecosystem: pypi, tier: general}
+  - {name: aiohttp, ecosystem: pypi, tier: general}
+  - {name: sqlalchemy, ecosystem: pypi, tier: general}
+  - {name: psycopg2, ecosystem: pypi, tier: general}
+  - {name: pillow, ecosystem: pypi, tier: general}
+  - {name: matplotlib, ecosystem: pypi, tier: general}
+  - {name: beautifulsoup4, ecosystem: pypi, tier: general}
+  - {name: selenium, ecosystem: pypi, tier: general}
+  - {name: pytest, ecosystem: pypi, tier: general}
+  - {name: cryptography, ecosystem: pypi, tier: general}
+  - {name: paramiko, ecosystem: pypi, tier: general}
+  - {name: jinja2, ecosystem: pypi, tier: general}
+  - {name: click, ecosystem: pypi, tier: general}
+  - {name: rich, ecosystem: pypi, tier: general}
+  - {name: tqdm, ecosystem: pypi, tier: general}
+  - {name: openpyxl, ecosystem: pypi, tier: general}
+  - {name: pymongo, ecosystem: pypi, tier: general}
+  - {name: redis, ecosystem: pypi, tier: general}
+  - {name: celery, ecosystem: pypi, tier: general}
+  - {name: express, ecosystem: npm, tier: general}
+  - {name: lodash, ecosystem: npm, tier: general}
+  - {name: react, ecosystem: npm, tier: general}
+  - {name: react-dom, ecosystem: npm, tier: general}
+  - {name: axios, ecosystem: npm, tier: general}
+  - {name: chalk, ecosystem: npm, tier: general}
+  - {name: commander, ecosystem: npm, tier: general}
+  - {name: moment, ecosystem: npm, tier: general}
+  - {name: dotenv, ecosystem: npm, tier: general}
+  - {name: webpack, ecosystem: npm, tier: general}
+  - {name: typescript, ecosystem: npm, tier: general}
+  - {name: eslint, ecosystem: npm, tier: general}
+  - {name: prettier, ecosystem: npm, tier: general}
+  - {name: jquery, ecosystem: npm, tier: general}
+  - {name: vue, ecosystem: npm, tier: general}
+  - {name: next, ecosystem: npm, tier: general}
+  - {name: nodemon, ecosystem: npm, tier: general}
+  - {name: mongoose, ecosystem: npm, tier: general}
+  - {name: request, ecosystem: npm, tier: general}
+  - {name: debug, ecosystem: npm, tier: general}
+  - {name: uuid, ecosystem: npm, tier: general}
+  - {name: async, ecosystem: npm, tier: general}
+  - {name: underscore, ecosystem: npm, tier: general}
+  - {name: body-parser, ecosystem: npm, tier: general}
+  - {name: cross-env, ecosystem: npm, tier: general}
+  - {name: socket.io, ecosystem: npm, tier: general}
+  - {name: electron, ecosystem: npm, tier: general}
+  - {name: puppeteer, ecosystem: npm, tier: general}
+  - {name: jsonwebtoken, ecosystem: npm, tier: general}
+  # Real libraries close to a general anchor. Trusted, and never anchors.
+  - {name: preact, ecosystem: npm, tier: trusted} # 1 edit from react
+  - {name: boto, ecosystem: pypi, tier: trusted} # 1 edit from boto3
+  - {name: jinja, ecosystem: pypi, tier: trusted} # 1 edit from jinja2
+  - {name: requests, ecosystem: npm, tier: trusted} # 1 edit from request
+  - {name: psycopg, ecosystem: pypi, tier: trusted} # 1 edit from psycopg2
+  - {name: grequests, ecosystem: pypi, tier: trusted} # 1 edit from requests
+  - {name: niquests, ecosystem: pypi, tier: trusted} # 2 edits from requests
+  - {name: pyaml, ecosystem: pypi, tier: trusted} # 1 edit from pyyaml
+  - {name: unicorn, ecosystem: pypi, tier: trusted} # 1 edit from uvicorn
+  - {name: tslint, ecosystem: npm, tier: trusted} # 1 edit from eslint
+  # Popular package that should stay quiet. Not itself a near-miss.
+  - {name: chai, ecosystem: npm, tier: trusted}

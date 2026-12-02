@@ -30,7 +30,7 @@ Checking that a name exists is the weakest control. Once someone registers it, t
 ## Features
 
 - `pheme check` reads `requirements.txt`, `pyproject.toml`, `package.json`, or `package-lock.json`, or a list of names you type.
-- It flags names that are **not on the registry**, **younger than 21 days**, **under 1,000 downloads in the last month**, a **near-miss of a curated AI library**, or in the **cited slopsquat corpus**.
+- It flags names that are **not on the registry**, **younger than 21 days**, **under 1,000 downloads in the last month**, a **near-miss of a curated popular package**, or in the **cited slopsquat corpus**.
 - `pheme watch` takes a list of names and asks PyPI and npm whether a bounded set of lookalikes exists. A local state file makes the next run report only what is new.
 - An optional `--feed` also reads the public new-package lists. Those lists are short. The probes are the part you can schedule.
 - Pretty text, Markdown, JSON, and SARIF. `--fail-on` is the CI gate.
@@ -48,7 +48,7 @@ CLU, slopcheck, slopstop, and slopwatch already look at this problem from the in
 | PHEME-MISSING-001 | high | The name is not on PyPI or npm |
 | PHEME-NEW-001 | medium | First publish is newer than `--max-age-days` (21) |
 | PHEME-DOWNLOADS-001 | medium | Last-month downloads are below `--min-downloads` (1000) |
-| PHEME-TYPO-001 | high, or critical | One edit from a curated library, two edits when both names are long, or the same letters with different punctuation. Critical when that name exists and is new, quiet, or has no download count |
+| PHEME-TYPO-001 | medium, high, or critical | One edit from a curated package, two edits when both names are long, or the same letters with different punctuation. Critical when that name exists and is new, quiet, has no download count, or is an npm security-holding version. An established near-miss of a general package is medium |
 | PHEME-SLOP-001 | high, or critical | The name is in the slopsquat corpus. Critical when the name exists today |
 | PHEME-WATCH-001 | high, or critical | A lookalike of a watched name was not in the state file. Critical when the first publish is inside the age window |
 | PHEME-WATCH-002 | critical | A documented hallucinated name showed up and was not in the state file |
@@ -168,7 +168,7 @@ pheme watch names.txt --state .pheme/watch-state.json
 pheme watch --popular --ecosystem pypi --max-probes 80
 ```
 
-`--popular` watches the built-in AI library list. The probe cap still applies, so a nightly job over the whole list should raise `--max-probes` and keep the delay.
+`--popular` watches the built-in popular package list. The probe cap still applies, so a nightly job over the whole list should raise `--max-probes` and keep the delay.
 
 `--feed` adds one more request per registry: the PyPI new-package RSS (about 40 packages, often under an hour) and the public npm changes feed. Those windows are a supplement for odd spellings the probe set does not generate. They are not a history. A daily job that only reads the feed will miss almost everything. Schedule the probes.
 
@@ -299,7 +299,7 @@ Not in v0.1. The hosts above are the only ones the commands call.
 
 ## Roadmap
 
-v0.1 checks a requirements file, a pyproject, a package.json, or a lockfile, and it watches a name list on PyPI and npm. It ships the curated AI list, a small sourced slopsquat corpus, the four report formats, and a GitHub Action.
+v0.1 checks a requirements file, a pyproject, a package.json, or a lockfile, and it watches a name list on PyPI and npm. It ships the curated popular package list, a small sourced slopsquat corpus, the four report formats, and a GitHub Action.
 
 Later, if they earn a place: crates.io and Go, a closer look at READMEs and release history, an optional local model for package blurbs, and a signed public feed other tools can read. None of that is in this version. v0.1 does not need an API key.
 

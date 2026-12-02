@@ -39,10 +39,16 @@ def run_check(
     slops = load_slops()
     trusted = {_key(item.ecosystem, item.name) for item in popular}
     anchors: dict[str, list[str]] = {"pypi": [], "npm": []}
+    general: set[tuple[str, str]] = set()
     for item in popular:
+        # Trusted neighbors stay in the trusted set and are not anchors.
+        if item.tier == "trusted":
+            continue
         normalized = normalize(item.name, item.ecosystem)
         if len(normalized) >= MIN_ANCHOR_LENGTH:
             anchors[item.ecosystem].append(normalized)
+            if item.tier == "general":
+                general.add((item.ecosystem, normalized))
     slop_index = {_key(item.ecosystem, item.name): item for item in slops}
 
     findings: list[Finding] = []
@@ -83,10 +89,39 @@ def run_check(
         )
         if phrase is not None:
             anchor, text = phrase
-            suspicious = is_new or few or not record.downloads_known
-            findings.append(
-                _typo_finding(checks, item, location, anchor, text, record.exists, suspicious)
+            # npm publishes a "<version>-security" placeholder after a package is removed.
+            holding = (
+                item.ecosystem == "npm"
+                and isinstance(record.version, str)
+                and record.version.endswith("-security")
             )
+            quiet = is_new or few or not record.downloads_known
+            suspicious = quiet or holding
+            finding = _typo_finding(
+                checks,
+                item,
+                location,
+                anchor,
+                text,
+                record.exists,
+                suspicious,
+                holding_only=holding and not quiet,
+            )
+            # An established near-miss of a general package is a medium warning.
+            # New, quiet, and security-holding names stay critical.
+            if (item.ecosystem, anchor) in general and not suspicious:
+                finding = finding.model_copy(update={"severity": Severity.MEDIUM})
+            if holding:
+                finding = finding.model_copy(
+                    update={
+                        "evidence": [
+                            *finding.evidence,
+                            f"The registry's latest version is {record.version}, an npm "
+                            "security-holding placeholder: the original package was removed.",
+                        ]
+                    }
+                )
+            findings.append(finding)
         if is_trusted:
             continue
         if record.created is None:
@@ -206,17 +241,31 @@ def _downloads(item: Declared, count: int, minimum: int) -> tuple[str, str, list
     return headline, message, evidence
 
 
-def _typo_finding(checks, item, location, anchor, phrase, exists: bool, suspicious: bool) -> Finding:
+def _typo_finding(
+    checks,
+    item,
+    location,
+    anchor,
+    phrase,
+    exists: bool,
+    suspicious: bool,
+    *,
+    holding_only: bool = False,
+) -> Finding:
     check = checks["PHEME-TYPO-001"]
     severity = Severity.CRITICAL if exists and suspicious else Severity.HIGH
     headline = f"{item.name} is {phrase}"
-    extra = (
-        "It is on the registry, and it is new or barely downloaded."
-        if exists and suspicious
-        else "It is not on the registry today."
-        if not exists
-        else "It is on the registry and already has some history. Confirm the name anyway."
-    )
+    if exists and holding_only:
+        extra = (
+            "It is on the registry as an npm security-holding placeholder. "
+            "That version is what npm publishes after the previous package is removed."
+        )
+    elif exists and suspicious:
+        extra = "It is on the registry, and it is new or barely downloaded."
+    elif not exists:
+        extra = "It is not on the registry today."
+    else:
+        extra = "It is on the registry and already has some history. Confirm the name anyway."
     message = (
         f"{item.name} is {phrase}. Close names are a common typosquat shape. "
         f"Confirm you meant {anchor} before you install. {extra} "
