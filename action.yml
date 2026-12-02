@@ -1,0 +1,68 @@
+name: Pheme
+description: >
+  Check dependency names for missing packages, very new packages, low download
+  counts, typosquats, and documented AI hallucinations. Public PyPI and npm
+  metadata only. Pheme does not install packages.
+branding:
+  icon: eye
+  color: yellow
+
+inputs:
+  path:
+    description: File or directory to check.
+    required: false
+    default: "."
+  fail-on:
+    description: "Exit 2 at this severity or above: critical, high, medium, low, info, or none."
+    required: false
+    default: high
+  format:
+    description: "Output format written to the job log: pretty, json, markdown, or sarif."
+    required: false
+    default: pretty
+  sarif-file:
+    description: Also write SARIF to this path. Leave empty to skip the file.
+    required: false
+    default: pheme.sarif
+  min-downloads:
+    description: Flag packages below this many downloads in the last month.
+    required: false
+    default: "1000"
+  max-age-days:
+    description: Flag packages first published fewer than this many days ago.
+    required: false
+    default: "21"
+  delay:
+    description: Seconds to wait between registry requests.
+    required: false
+    default: "0.3"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.11"
+
+    - name: Install Pheme
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+
+    - name: Check dependency names
+      shell: bash
+      run: |
+        set -euo pipefail
+        args=(
+          check "${{ inputs.path }}"
+          --fail-on "${{ inputs.fail-on }}"
+          --format "${{ inputs.format }}"
+          --no-write
+          --min-downloads "${{ inputs.min-downloads }}"
+          --max-age-days "${{ inputs.max-age-days }}"
+          --delay "${{ inputs.delay }}"
+        )
+        if [ -n "${{ inputs.sarif-file }}" ]; then
+          args+=(--sarif "${{ inputs.sarif-file }}")
+        fi
+        pheme "${args[@]}"

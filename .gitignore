@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Pheme writes these beside the working directory on a default run.
+/pheme-report.md
+/pheme.sarif
+/.pheme/

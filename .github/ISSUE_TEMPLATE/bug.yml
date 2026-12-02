@@ -1,0 +1,46 @@
+name: Bug report
+description: Pheme crashed, missed a dependency file, or printed something it should not.
+title: "bug: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Do not paste a live token, a webhook URL with a secret, or an accusation against a named maintainer.
+  - type: input
+    id: version
+    attributes:
+      label: Pheme version
+      description: Output of `pheme --version`.
+      placeholder: pheme 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      description: The exact command, with any secret values removed.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Exit code, the finding id if one was wrong, and any error text.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Smallest input
+      description: A few lines of a requirements file or package.json that show the bug. No private packages.
+      render: text
+    validations:
+      required: false

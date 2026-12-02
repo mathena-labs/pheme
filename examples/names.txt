@@ -1,0 +1,3 @@
+# Replay with: pheme watch examples/names.txt --fixture examples/registry.json --no-state --no-write
+pypi:langchain
+pypi:openai

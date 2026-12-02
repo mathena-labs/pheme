@@ -1,0 +1,10 @@
+{
+  "name": "pheme-demo",
+  "private": true,
+  "description": "Demo inputs for pheme check. Not a published package.",
+  "dependencies": {
+    "openai": "^4.70.0",
+    "openi": "1.0.0",
+    "react-codeshift": "0.0.1"
+  }
+}

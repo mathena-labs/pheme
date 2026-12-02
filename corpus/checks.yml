@@ -1,0 +1,82 @@
+version: 1
+checks:
+  - id: PHEME-MISSING-001
+    severity: high
+    category: existence
+    title: Package is not on the registry
+    summary: >
+      The dependency name is not published on the registry this file uses.
+      A missing name is how a hallucinated dependency starts. Whoever registers
+      it later controls what an install of that name runs.
+    fix: >
+      Confirm the name against the project's own docs. If a model suggested it,
+      find the real distribution before you install anything.
+  - id: PHEME-NEW-001
+    severity: medium
+    category: freshness
+    title: Package was published very recently
+    summary: >
+      The package's first upload is newer than the age threshold (21 days by
+      default). New packages have little history. The date is a reason to read
+      the project, not a verdict on its maintainer.
+    fix: >
+      Pin a release you have reviewed, and wait for history if you do not know
+      this project.
+  - id: PHEME-DOWNLOADS-001
+    severity: medium
+    category: popularity
+    title: Package has very few recent downloads
+    summary: >
+      Public last-month download counts are below the threshold (1000 by
+      default). A small count is a reason to look closer. It is not a
+      reputation score.
+    fix: >
+      Confirm you meant this project. Read its source before you install it,
+      and pin a version.
+  - id: PHEME-TYPO-001
+    severity: high
+    category: typosquat
+    title: Name is a near-miss of a popular package
+    summary: >
+      The name is one edit from a curated popular package, two edits when both
+      names are long, or the same letters with different punctuation. Close
+      names are a common typosquat shape. This check does not say the publisher
+      is malicious.
+    fix: >
+      Install the popular package if that is what you meant. If you meant this
+      name, confirm the project and pin a version.
+  - id: PHEME-SLOP-001
+    severity: high
+    category: slopsquat
+    title: Name is a documented model hallucination
+    summary: >
+      The name is in Pheme's slopsquat corpus. Every corpus entry cites a
+      public source that recorded models recommending the name. A hit means
+      verify the name. It does not mean the current publisher did anything wrong.
+      The severity is critical when the name exists on the registry today.
+    fix: >
+      Install the project the sources describe, not the hallucinated name,
+      unless you have confirmed this is the package you want.
+  - id: PHEME-WATCH-001
+    severity: high
+    category: watch
+    title: New lookalike registration
+    summary: >
+      A lookalike of a name you are watching is on the registry and was not in
+      the local watch state. Probes cover deletions, adjacent swaps, punctuation,
+      and a few homoglyphs. The optional feed covers whatever the public
+      new-package lists just showed.
+    fix: >
+      Do not install the lookalike unless you meant that project. Keep the
+      state file so the next run only reports changes.
+  - id: PHEME-WATCH-002
+    severity: critical
+    category: watch
+    title: Documented hallucinated name appeared
+    summary: >
+      A name from the slopsquat corpus showed up in a probe or in the recent
+      public feed and was not in the watch state. Confirm the intended project
+      before anyone installs the name.
+    fix: >
+      Treat the name as untrusted until you have matched it to the project the
+      corpus cites. Do not install it from a model suggestion alone.

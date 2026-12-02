@@ -1,0 +1,86 @@
+version: 1
+description: >
+  Starter corpus of package names that public write-ups recorded as model
+  hallucinations. Every entry has a source. A hit is a reason to verify the
+  name. It is not a claim that whoever publishes the name today did anything
+  wrong. Do not add a name without a public URL.
+references:
+  - title: Spracklen et al., We Have a Package for You!, USENIX Security 2025
+    url: https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen
+  - title: Spracklen et al., arXiv:2406.10279
+    url: https://arxiv.org/abs/2406.10279
+  - title: Socket, Slopsquatting glossary
+    url: https://socket.dev/glossary/slopsquatting
+entries:
+  - name: huggingface-cli
+    ecosystem: pypi
+    intended: huggingface_hub
+    note: >
+      Models have been documented recommending "pip install huggingface-cli".
+      The Hugging Face CLI ships inside huggingface_hub.
+    sources:
+      - title: Socket, Slopsquatting glossary
+        url: https://socket.dev/glossary/slopsquatting
+  - name: react-codeshift
+    ecosystem: npm
+    intended: jscodeshift
+    note: >
+      A published agent skill told readers to run "npx react-codeshift", a
+      blend of jscodeshift and react-codemod.
+    sources:
+      - title: Socket, Slopsquatting glossary
+        url: https://socket.dev/glossary/slopsquatting
+  - name: rest-framework
+    ecosystem: pypi
+    intended: djangorestframework
+    note: >
+      Recorded as a package name five models invented in common. The usual
+      Django package is djangorestframework.
+    sources:
+      - title: Churilov, The Range Shrinks, the Threat Remains, arXiv:2605.17062
+        url: https://arxiv.org/abs/2605.17062
+  - name: mpl-toolkits
+    ecosystem: pypi
+    intended: matplotlib
+    note: >
+      Recorded as a shared hallucination. mpl_toolkits is a matplotlib module,
+      not its own distribution.
+    sources:
+      - title: Churilov, The Range Shrinks, the Threat Remains, arXiv:2605.17062
+        url: https://arxiv.org/abs/2605.17062
+  - name: openstack
+    ecosystem: pypi
+    intended: openstacksdk
+    note: >
+      Recorded as a shared hallucination. The OpenStack SDK is published as
+      openstacksdk.
+    sources:
+      - title: Churilov, The Range Shrinks, the Threat Remains, arXiv:2605.17062
+        url: https://arxiv.org/abs/2605.17062
+  - name: tencentcloud
+    ecosystem: pypi
+    intended: tencentcloud-sdk-python
+    note: >
+      Recorded as a shared hallucination. The published SDK is
+      tencentcloud-sdk-python.
+    sources:
+      - title: Churilov, The Range Shrinks, the Threat Remains, arXiv:2605.17062
+        url: https://arxiv.org/abs/2605.17062
+  - name: "@ember/service"
+    ecosystem: npm
+    intended: ember-source
+    note: >
+      Recorded as a shared hallucination. This is an Ember virtual module that
+      ships inside ember-source, not its own package.
+    sources:
+      - title: Churilov, The Range Shrinks, the Threat Remains, arXiv:2605.17062
+        url: https://arxiv.org/abs/2605.17062
+  - name: "@ember/object"
+    ecosystem: npm
+    intended: ember-source
+    note: >
+      Recorded as a shared hallucination. This is an Ember virtual module that
+      ships inside ember-source, not its own package.
+    sources:
+      - title: Churilov, The Range Shrinks, the Threat Remains, arXiv:2605.17062
+        url: https://arxiv.org/abs/2605.17062

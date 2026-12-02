@@ -1,0 +1,6 @@
+# Replay with: pheme check examples --fixture examples/registry.json --no-write
+# langchain is a real library. The other names are the cases the demo reports.
+langchain>=0.3
+langchaib==0.0.1
+huggingface-cli
+totally-missing-ai-helper
