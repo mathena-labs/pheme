@@ -1,4 +1,4 @@
-![Pheme banner placeholder. The word Pheme on a dark field. Replace docs/assets/pheme-banner.png with the final artwork.](docs/assets/pheme-banner.png)
+![Pheme banner: the word Pheme beside a wireframe winged figure sorting glowing packages, one marked with a warning](docs/assets/pheme-banner.png)
 
 # Pheme
 
