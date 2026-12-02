@@ -261,7 +261,7 @@ def watch(
         typer.Argument(help="A names file. Prefix lines with pypi: or npm:. Use --popular for the built-in list."),
     ] = None,
     name: Annotated[list[str] | None, typer.Option("--name", "-n", help="A name to watch. Repeatable.")] = None,
-    popular: Annotated[bool, typer.Option("--popular", help="Watch the built-in AI library list.")] = False,
+    popular: Annotated[bool, typer.Option("--popular", help="Watch the built-in popular package list.")] = False,
     ecosystem: Annotated[str, typer.Option("--ecosystem", help="For bare names: pypi, npm, or both.")] = "pypi",
     output_format: Annotated[
         str,

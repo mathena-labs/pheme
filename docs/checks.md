@@ -15,6 +15,8 @@ A missing download count skips `PHEME-DOWNLOADS-001` and prints a warning. It do
 
 Popular names in [`corpus/popular.yml`](../corpus/popular.yml) are trusted. Pheme still reports one of those names if the registry returns 404. It does not flag it for age, downloads, or as a typo of itself. Names shorter than five characters are trusted and are not used as typo anchors.
 
+Each entry has a tier. `ai` is the default. `general` is a high-traffic PyPI or npm package outside that list. `trusted` is a real library that sits close to an anchor: it is not used as an anchor, and it is not flagged. A near-miss of a general anchor is medium when that package already has history and a download count at or above the threshold. It is high when the name is not registered. It is critical when the name exists and is new, quiet, missing a download count, or an npm security-holding version (the latest version ends in `-security`).
+
 ## Near-misses
 
 Comparison uses the registry's own normalization. On PyPI, PEP 503 makes `LangChain_Core` and `langchain-core` the same project, so that pair is not a finding. npm only lowercases the name.
@@ -47,8 +49,9 @@ Do not add a name because it looks suspicious. Do not add a name you registered 
 | --- | --- |
 | Documented hallucination, and the name exists | `PHEME-SLOP-001` critical |
 | Documented hallucination, and the name is not registered | `PHEME-SLOP-001` high, plus `PHEME-MISSING-001` |
-| Near-miss that exists, and it is new, quiet, or has no download count | `PHEME-TYPO-001` critical |
-| Any other near-miss, including one that is not registered yet | `PHEME-TYPO-001` high |
+| Near-miss that exists, and it is new, quiet, has no download count, or is an npm security-holding version | `PHEME-TYPO-001` critical |
+| Near-miss of an AI anchor with history and downloads, or any near-miss that is not registered yet | `PHEME-TYPO-001` high |
+| Near-miss of a general anchor that exists and already has history and downloads | `PHEME-TYPO-001` medium |
 | Name is simply absent | `PHEME-MISSING-001` high |
 | Exists, not trusted, younger than the age threshold | `PHEME-NEW-001` medium |
 | Exists, not trusted, downloads below the threshold | `PHEME-DOWNLOADS-001` medium |

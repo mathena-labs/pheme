@@ -41,7 +41,8 @@ checks:
       The name is one edit from a curated popular package, two edits when both
       names are long, or the same letters with different punctuation. Close
       names are a common typosquat shape. This check does not say the publisher
-      is malicious.
+      is malicious. When the anchor is a general high-traffic package and the
+      lookalike already has history and downloads, the finding is medium.
     fix: >
       Install the popular package if that is what you meant. If you meant this
       name, confirm the project and pin a version.
